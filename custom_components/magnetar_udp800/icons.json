@@ -1,0 +1,144 @@
+{
+  "entity": {
+    "button": {
+      "power": {
+        "default": "mdi:power"
+      },
+      "tray": {
+        "default": "mdi:eject"
+      },
+      "dim": {
+        "default": "mdi:brightness-6"
+      },
+      "puretone": {
+        "default": "mdi:sine-wave"
+      },
+      "number_1": {
+        "default": "mdi:numeric-1-box"
+      },
+      "number_2": {
+        "default": "mdi:numeric-2-box"
+      },
+      "number_3": {
+        "default": "mdi:numeric-3-box"
+      },
+      "number_4": {
+        "default": "mdi:numeric-4-box"
+      },
+      "number_5": {
+        "default": "mdi:numeric-5-box"
+      },
+      "number_6": {
+        "default": "mdi:numeric-6-box"
+      },
+      "number_7": {
+        "default": "mdi:numeric-7-box"
+      },
+      "number_8": {
+        "default": "mdi:numeric-8-box"
+      },
+      "number_9": {
+        "default": "mdi:numeric-9-box"
+      },
+      "number_0": {
+        "default": "mdi:numeric-0-box"
+      },
+      "clear": {
+        "default": "mdi:backspace"
+      },
+      "jump": {
+        "default": "mdi:skip-forward-outline"
+      },
+      "mainmenu": {
+        "default": "mdi:home"
+      },
+      "information": {
+        "default": "mdi:information"
+      },
+      "titlemenu": {
+        "default": "mdi:disc"
+      },
+      "popupmenu": {
+        "default": "mdi:menu"
+      },
+      "up": {
+        "default": "mdi:chevron-up"
+      },
+      "left": {
+        "default": "mdi:chevron-left"
+      },
+      "right": {
+        "default": "mdi:chevron-right"
+      },
+      "down": {
+        "default": "mdi:chevron-down"
+      },
+      "select": {
+        "default": "mdi:check-circle"
+      },
+      "set": {
+        "default": "mdi:cog"
+      },
+      "return": {
+        "default": "mdi:keyboard-return"
+      },
+      "red": {
+        "default": "mdi:alpha-r-box"
+      },
+      "green": {
+        "default": "mdi:alpha-g-box"
+      },
+      "blue": {
+        "default": "mdi:alpha-b-box"
+      },
+      "yellow": {
+        "default": "mdi:alpha-y-box"
+      },
+      "reverse": {
+        "default": "mdi:rewind"
+      },
+      "fastforward": {
+        "default": "mdi:fast-forward"
+      },
+      "audiotrack": {
+        "default": "mdi:music-box-multiple"
+      },
+      "subtitles": {
+        "default": "mdi:subtitles"
+      },
+      "angle": {
+        "default": "mdi:angle-acute"
+      },
+      "zoom": {
+        "default": "mdi:magnify-plus"
+      },
+      "secondaudio": {
+        "default": "mdi:speaker-multiple"
+      },
+      "abrepeat": {
+        "default": "mdi:repeat-variant"
+      },
+      "repeat": {
+        "default": "mdi:repeat"
+      },
+      "pictureinpicture": {
+        "default": "mdi:picture-in-picture-bottom-right"
+      },
+      "resolution": {
+        "default": "mdi:monitor-screenshot"
+      },
+      "caption": {
+        "default": "mdi:closed-caption"
+      },
+      "option": {
+        "default": "mdi:tune"
+      },
+      "image": {
+        "default": "mdi:image"
+      },
+      "hdr": {
+        "default": "mdi:hdr"
+      }
+    }
+  }
+}
