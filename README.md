@@ -30,10 +30,13 @@ To install by hand instead, copy `custom_components/magnetar_udp800` into the
 1. **Turn the player on.**
 2. Go to **Settings → Devices & services → Add integration** and choose
    **Magnetar UDP800**.
-3. The integration searches the network with SSDP. If it doesn't find the
-   player, enter its IP address.
+3. The integration looks for a network device whose MAC address belongs to
+   Magnetar (`F0:87:7F`). If it doesn't find the player, enter its IP address.
 4. The MAC address is looked up automatically. You are only asked for it if
    that fails.
+
+Home Assistant may also find the player by itself and offer it under
+**Discovered**.
 
 To change either address later, open the integration's menu (⋮) and choose
 **Reconfigure**. If Home Assistant notices the player at a new IP address, it

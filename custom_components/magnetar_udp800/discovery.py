@@ -7,7 +7,8 @@ import logging
 import re
 import socket
 from functools import partial
-from ipaddress import IPv4Address
+from ipaddress import IPv4Address, ip_network
+from pathlib import Path
 
 from getmac import get_mac_address
 from homeassistant.components import network
@@ -16,16 +17,13 @@ from homeassistant.helpers.device_registry import format_mac
 
 _LOGGER = logging.getLogger(__name__)
 
-SSDP_TARGET = ("239.255.255.250", 1900)
-SEARCH_BURSTS = 2
-SEARCH_WAIT = 1.5
-_SEARCH = (
-    b"M-SEARCH * HTTP/1.1\r\n"
-    b"HOST: 239.255.255.250:1900\r\n"
-    b'MAN: "ssdp:discover"\r\n'
-    b"MX: 1\r\n"
-    b"ST: ssdp:all\r\n\r\n"
-)
+# Registered to Magnetar Technology Shenzhen Co., Ltd. The manifest has the same
+# prefix, so that Home Assistant can also discover players by itself.
+MAGNETAR_PREFIX = "f0:87:7f:"
+
+ARP_TABLE = Path("/proc/net/arp")
+ARP_WAIT = 1.5
+DISCARD_PORT = 9
 _MAC = re.compile(r"[0-9a-f]{2}(:[0-9a-f]{2}){5}")
 
 
@@ -48,45 +46,40 @@ async def async_get_mac(hass: HomeAssistant, host: str) -> str | None:
     return normalize_mac(await hass.async_add_executor_job(lookup))
 
 
-class _SearchProtocol(asyncio.DatagramProtocol):
-    """Collect the addresses of devices that identify as Magnetar."""
+async def _async_fill_arp_table(hass: HomeAssistant) -> None:
+    """Send an empty packet to each local address, so the system looks up its MAC."""
+    transport, _ = await asyncio.get_running_loop().create_datagram_endpoint(
+        asyncio.DatagramProtocol, family=socket.AF_INET
+    )
+    try:
+        for adapter in await network.async_get_adapters(hass):
+            if not adapter["enabled"]:
+                continue
+            for ip in adapter["ipv4"]:
+                # At most 254 addresses, also on larger networks.
+                prefix = max(ip["network_prefix"], 24)
+                for host in ip_network(f"{ip['address']}/{prefix}", False).hosts():
+                    transport.sendto(b"", (str(host), DISCARD_PORT))
+        await asyncio.sleep(ARP_WAIT)
+    finally:
+        transport.close()
 
-    def __init__(self, found: set[str]) -> None:
-        self._found = found
 
-    def datagram_received(self, data: bytes, addr: tuple[str, int]) -> None:
-        if b"magnetar" in data.lower():
-            self._found.add(addr[0])
-
-    def error_received(self, exc: Exception) -> None:
-        _LOGGER.debug("SSDP search error: %s", exc)
+def _read_players() -> list[str]:
+    """Return the addresses in the ARP table that belong to Magnetar players."""
+    players = []
+    for line in ARP_TABLE.read_text(encoding="ascii").splitlines()[1:]:
+        fields = line.split()
+        if len(fields) >= 4 and fields[3].lower().startswith(MAGNETAR_PREFIX):
+            players.append(fields[0])
+    return sorted(set(players))
 
 
 async def async_discover(hass: HomeAssistant) -> list[str]:
-    """Return the IP addresses of players that answer an SSDP search."""
-    loop = asyncio.get_running_loop()
-    found: set[str] = set()
-    transports: list[asyncio.DatagramTransport] = []
+    """Return the IP addresses of Magnetar players on the local network."""
     try:
-        for source in await network.async_get_enabled_source_ips(hass):
-            if not isinstance(source, IPv4Address) or source.is_loopback:
-                continue
-            try:
-                transport, _ = await loop.create_datagram_endpoint(
-                    lambda: _SearchProtocol(found),
-                    local_addr=(str(source), 0),
-                    family=socket.AF_INET,
-                )
-            except OSError as err:
-                _LOGGER.debug("Cannot search from %s: %s", source, err)
-                continue
-            transports.append(transport)
-        if transports:
-            for _ in range(SEARCH_BURSTS):
-                for transport in transports:
-                    transport.sendto(_SEARCH, SSDP_TARGET)
-                await asyncio.sleep(SEARCH_WAIT)
-    finally:
-        for transport in transports:
-            transport.close()
-    return sorted(found)
+        await _async_fill_arp_table(hass)
+        return await hass.async_add_executor_job(_read_players)
+    except OSError as err:
+        _LOGGER.debug("Cannot search for players: %s", err)
+        return []

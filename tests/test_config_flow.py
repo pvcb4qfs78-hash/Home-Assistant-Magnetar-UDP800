@@ -125,21 +125,45 @@ async def test_reconfigure_to_other_player(hass, setup) -> None:
     assert setup.data[CONF_MAC] == MAC
 
 
-@pytest.mark.parametrize(
-    ("mac", "reason", "host"),
-    [(MAC, "already_configured", "192.0.2.9"), (NEW_MAC, "not_supported", HOST)],
-)
-async def test_dhcp_updates_known_player(hass, entry, mac, reason, host) -> None:
+async def discover(hass, ip, mac):
     result = await hass.config_entries.flow.async_init(
         DOMAIN,
         context={"source": SOURCE_DHCP},
-        data=DhcpServiceInfo(
-            ip="192.0.2.9", hostname="", macaddress=mac.replace(":", "")
-        ),
+        data=DhcpServiceInfo(ip=ip, hostname="", macaddress=mac.replace(":", "")),
     )
     await hass.async_block_till_done()
-    assert result["reason"] == reason
-    assert entry.data[CONF_HOST] == host
+    return result
+
+
+async def test_dhcp_updates_known_player(hass, entry) -> None:
+    result = await discover(hass, "192.0.2.9", MAC)
+    assert result["reason"] == "already_configured"
+    assert entry.data[CONF_HOST] == "192.0.2.9"
+
+
+async def test_dhcp_same_host_other_mac(hass, entry) -> None:
+    result = await discover(hass, HOST, NEW_MAC)
+    assert result["reason"] == "already_configured"
+    assert entry.data == {CONF_HOST: HOST, CONF_MAC: MAC}
+
+
+async def test_dhcp_offers_new_player(hass, player) -> None:
+    await player.power_off()
+    result = await discover(hass, HOST, MAC)
+    assert result["step_id"] == "confirm"
+    result = await submit(hass, result, {})
+    assert result["errors"] == {"base": "cannot_connect"}
+    await player.power_on()
+    result = await submit(hass, result, {})
+    assert result["type"] == "create_entry"
+    assert result["data"] == {CONF_HOST: HOST, CONF_MAC: MAC}
+
+
+async def test_manual_setup_while_discovered(hass, player) -> None:
+    await discover(hass, HOST, MAC)
+    result = await submit(hass, await start(hass), {CONF_HOST: HOST})
+    assert result["type"] == "create_entry"
+    assert not hass.config_entries.flow.async_progress()
 
 
 @pytest.mark.parametrize(

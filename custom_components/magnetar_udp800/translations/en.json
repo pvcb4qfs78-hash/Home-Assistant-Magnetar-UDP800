@@ -32,6 +32,10 @@
         "data_description": {
           "mac": "Leave empty to look it up automatically."
         }
+      },
+      "confirm": {
+        "title": "Magnetar player found",
+        "description": "Set up the player at {host}? Keep it turned on during setup."
       }
     },
     "error": {
@@ -41,9 +45,10 @@
     },
     "abort": {
       "already_configured": "This player is already set up.",
-      "not_supported": "This device is not a known player.",
-      "reconfigure_successful": "The player's addresses were updated."
-    }
+      "reconfigure_successful": "The player's addresses were updated.",
+      "already_in_progress": "This player is already being set up."
+    },
+    "flow_title": "{name}"
   },
   "entity": {
     "button": {

@@ -1,7 +1,7 @@
-"""Ping fallbacks and the SSDP search."""
+"""Ping fallbacks and the network search."""
 
-import asyncio
-from ipaddress import IPv4Address
+import json
+from pathlib import Path
 from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
@@ -53,36 +53,31 @@ async def test_no_ping_method() -> None:
         await Pinger(HOST).async_ping()
 
 
-@pytest.mark.parametrize(
-    ("server", "found"), [("Linux UPnP/1.0 MAGNETAR", [HOST]), ("Other", [])]
-)
-async def test_ssdp_search(hass, server, found) -> None:
-    class Responder(asyncio.DatagramProtocol):
-        def connection_made(self, transport):
-            self.transport = transport
-
-        def datagram_received(self, data, addr):
-            assert data.startswith(b"M-SEARCH")
-            self.transport.sendto(
-                f"HTTP/1.1 200 OK\r\nSERVER: {server}\r\n\r\n".encode(), addr
-            )
-
-    transport, _ = await asyncio.get_running_loop().create_datagram_endpoint(
-        Responder, local_addr=(HOST, 0)
+async def test_discover_by_mac_prefix(hass, tmp_path) -> None:
+    arp = tmp_path / "arp"
+    arp.write_text(
+        "IP address       HW type     Flags       HW address            Mask     Device\n"
+        "192.0.2.10       0x1         0x2         f0:87:7f:01:02:03     *        end0\n"
+        "192.0.2.11       0x1         0x2         aa:bb:cc:dd:ee:ff     *        end0\n"
+        "192.0.2.12       0x1         0x0         00:00:00:00:00:00     *        end0\n"
     )
-    source = Mock(spec=IPv4Address, is_loopback=False)
-    source.__str__ = lambda self: HOST
-    try:
-        with (
-            patch.object(
-                discovery, "SSDP_TARGET", transport.get_extra_info("sockname")
-            ),
-            patch.object(discovery, "SEARCH_WAIT", 0.05),
-            patch(
-                "homeassistant.components.network.async_get_enabled_source_ips",
-                AsyncMock(return_value=[source]),
-            ),
-        ):
-            assert await discovery.async_discover(hass) == found
-    finally:
-        transport.close()
+    adapter = {"enabled": True, "ipv4": [{"address": HOST, "network_prefix": 30}]}
+    with (
+        patch.object(discovery, "ARP_TABLE", arp),
+        patch.object(discovery, "ARP_WAIT", 0),
+        patch(
+            "homeassistant.components.network.async_get_adapters",
+            AsyncMock(return_value=[adapter]),
+        ),
+    ):
+        assert await discovery.async_discover(hass) == ["192.0.2.10"]
+        with patch.object(discovery, "ARP_TABLE", tmp_path / "missing"):
+            assert await discovery.async_discover(hass) == []
+
+
+def test_manifest_uses_the_same_prefix() -> None:
+    manifest = json.loads(
+        Path(discovery.__file__).with_name("manifest.json").read_text()
+    )
+    prefix = discovery.MAGNETAR_PREFIX.replace(":", "").upper()
+    assert {"macaddress": f"{prefix}*"} in manifest["dhcp"]

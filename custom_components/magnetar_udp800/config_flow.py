@@ -34,6 +34,7 @@ class MagnetarConfigFlow(ConfigFlow, domain=DOMAIN):
     def __init__(self) -> None:
         """Initialize the flow."""
         self._host = ""
+        self._mac = ""
         self._found: list[str] = []
 
     async def async_step_user(
@@ -110,7 +111,8 @@ class MagnetarConfigFlow(ConfigFlow, domain=DOMAIN):
         )
 
     async def _async_create(self, mac: str) -> ConfigFlowResult:
-        await self.async_set_unique_id(mac)
+        # The same player may also be waiting as a discovery.
+        await self.async_set_unique_id(mac, raise_on_progress=False)
         self._abort_if_unique_id_configured(updates={CONF_HOST: self._host})
         return self.async_create_entry(
             title=TITLE, data={CONF_HOST: self._host, CONF_MAC: mac}
@@ -136,7 +138,7 @@ class MagnetarConfigFlow(ConfigFlow, domain=DOMAIN):
             elif mac is None and (mac := await async_get_mac(self.hass, host)) is None:
                 errors[CONF_MAC] = "mac_not_found"
             if not errors and mac is not None:
-                other = await self.async_set_unique_id(mac)
+                other = await self.async_set_unique_id(mac, raise_on_progress=False)
                 if other is not None and other.entry_id != entry.entry_id:
                     return self.async_abort(reason="already_configured")
                 return self.async_update_reload_and_abort(
@@ -158,7 +160,29 @@ class MagnetarConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_dhcp(
         self, discovery_info: DhcpServiceInfo
     ) -> ConfigFlowResult:
-        """Follow a known player to a new IP address."""
-        await self.async_set_unique_id(format_mac(discovery_info.macaddress))
-        self._abort_if_unique_id_configured(updates={CONF_HOST: discovery_info.ip})
-        return self.async_abort(reason="not_supported")
+        """Offer a new player, or follow a known one to a new IP address."""
+        self._host = discovery_info.ip
+        self._mac = format_mac(discovery_info.macaddress)
+        await self.async_set_unique_id(self._mac)
+        self._abort_if_unique_id_configured(updates={CONF_HOST: self._host})
+        # Set up with a MAC address that differs from the real one.
+        self._async_abort_entries_match({CONF_HOST: self._host})
+        self.context["title_placeholders"] = {"name": self._host}
+        return await self.async_step_confirm()
+
+    async def async_step_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Confirm a player that Home Assistant discovered."""
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            # Checked here because a player joins the network before it is ready.
+            if await _async_can_connect(self._host):
+                return await self._async_create(self._mac)
+            errors["base"] = "cannot_connect"
+        self._set_confirm_only()
+        return self.async_show_form(
+            step_id="confirm",
+            errors=errors,
+            description_placeholders={"host": self._host},
+        )
