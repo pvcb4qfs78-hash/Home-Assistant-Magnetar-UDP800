@@ -13,7 +13,6 @@ from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
 from custom_components.magnetar_udp800.const import (
     COMMANDS,
-    DEFAULT_BUTTONS,
     DOMAIN,
     MEDIA_PLAYER_COMMANDS,
 )
@@ -91,10 +90,8 @@ async def test_power_button(hass, setup, player) -> None:
     assert hass.states.get(PLAYER).state == "on"
 
 
-async def test_default_buttons(hass, entry, player, ping) -> None:
-    assert await hass.config_entries.async_setup(entry.entry_id)
-    await hass.async_block_till_done()
-    assert len(hass.states.async_entity_ids("button")) == len(DEFAULT_BUTTONS)
+async def test_all_buttons_enabled_by_default(hass, setup) -> None:
+    assert len(hass.states.async_entity_ids("button")) == 46
 
 
 @pytest.mark.parametrize(

@@ -92,26 +92,3 @@ MEDIA_PLAYER_COMMANDS = frozenset(
         "mute",
     }
 )
-
-# Buttons enabled out of the box; the rest can be enabled in the entity settings.
-DEFAULT_BUTTONS = frozenset(
-    {
-        "power",
-        "tray",
-        "mainmenu",
-        "titlemenu",
-        "popupmenu",
-        "information",
-        "option",
-        "up",
-        "down",
-        "left",
-        "right",
-        "select",
-        "return",
-        "reverse",
-        "fastforward",
-        "audiotrack",
-        "subtitles",
-    }
-)

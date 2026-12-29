@@ -6,7 +6,7 @@ from homeassistant.components.button import ButtonEntity
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import COMMANDS, DEFAULT_BUTTONS, MEDIA_PLAYER_COMMANDS
+from .const import COMMANDS, MEDIA_PLAYER_COMMANDS
 from .coordinator import MagnetarConfigEntry, MagnetarCoordinator
 from .entity import MagnetarEntity
 
@@ -38,7 +38,6 @@ class MagnetarButton(MagnetarEntity, ButtonEntity):
         self._attr_translation_key = (
             f"number_{command}" if command.isdigit() else command
         )
-        self._attr_entity_registry_enabled_default = command in DEFAULT_BUTTONS
 
     @property
     def available(self) -> bool:

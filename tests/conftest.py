@@ -78,10 +78,7 @@ def entry(hass) -> MockConfigEntry:
 
 @pytest.fixture
 async def setup(hass, entry, player, ping) -> MockConfigEntry:
-    """Set up the integration with every button enabled."""
-    with patch(
-        "homeassistant.helpers.entity.Entity.entity_registry_enabled_default", True
-    ):
-        assert await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+    """Set up the integration."""
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
     return entry

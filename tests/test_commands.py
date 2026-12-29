@@ -13,7 +13,6 @@ from custom_components.magnetar_udp800.client import (
 )
 from custom_components.magnetar_udp800.const import (
     COMMANDS,
-    DEFAULT_BUTTONS,
     MEDIA_PLAYER_COMMANDS,
 )
 from custom_components.magnetar_udp800.remote import resolve_command
@@ -40,7 +39,6 @@ def test_buttons_have_names_and_icons() -> None:
     icons = json.loads((COMPONENT / "icons.json").read_text())
     assert names["entity"]["button"].keys() == keys
     assert icons["entity"]["button"].keys() == keys
-    assert DEFAULT_BUTTONS <= COMMANDS.keys() - MEDIA_PLAYER_COMMANDS
 
 
 @pytest.mark.parametrize(("name", "code"), COMMANDS.items())

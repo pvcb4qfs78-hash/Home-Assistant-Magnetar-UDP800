@@ -45,7 +45,7 @@ updates the address itself.
 |---|---|
 | Media player | On, off, play, pause, stop, next, previous, volume up/down, mute |
 | Remote | Sends any of the 56 commands |
-| Buttons | A **Power toggle** that turns the player on or off, and the 45 other commands the media player doesn't offer. 17 buttons are enabled; enable the others in the entity's settings. |
+| Buttons | A **Power toggle** that turns the player on or off, and the 45 other commands the media player doesn't offer. |
 
 ### Remote commands
 
