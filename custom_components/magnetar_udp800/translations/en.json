@@ -1,0 +1,211 @@
+{
+  "config": {
+    "step": {
+      "discovered": {
+        "title": "Magnetar player found",
+        "description": "Choose the player, or type a different IP address. Keep the player turned on during setup.",
+        "data": {
+          "host": "IP address"
+        }
+      },
+      "manual": {
+        "title": "Connect to the player",
+        "description": "No player was found automatically. Turn the player on and enter its IP address.",
+        "data": {
+          "host": "IP address"
+        }
+      },
+      "mac": {
+        "title": "Enter the MAC address",
+        "description": "The player at {host} answered, but its MAC address could not be looked up. It is needed to turn the player on. You can find it in your router.",
+        "data": {
+          "mac": "MAC address"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the player's addresses",
+        "description": "The player must be on, unless you only change the MAC address.",
+        "data": {
+          "host": "IP address",
+          "mac": "MAC address"
+        },
+        "data_description": {
+          "mac": "Leave empty to look it up automatically."
+        }
+      },
+      "confirm": {
+        "title": "Magnetar player found",
+        "description": "Set up the player at {host}? Keep it turned on during setup."
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to port 8102. Check the IP address and that the player is on.",
+      "invalid_mac": "Enter a MAC address such as aa:bb:cc:dd:ee:ff.",
+      "mac_not_found": "The MAC address could not be looked up. Enter it here."
+    },
+    "abort": {
+      "already_configured": "This player is already set up.",
+      "reconfigure_successful": "The player's addresses were updated.",
+      "already_in_progress": "This player is already being set up."
+    },
+    "flow_title": "{name}"
+  },
+  "entity": {
+    "button": {
+      "power": {
+        "name": "Power toggle"
+      },
+      "tray": {
+        "name": "Open/close tray"
+      },
+      "dim": {
+        "name": "Dim display"
+      },
+      "puretone": {
+        "name": "Pure Tone"
+      },
+      "number_1": {
+        "name": "Number 1"
+      },
+      "number_2": {
+        "name": "Number 2"
+      },
+      "number_3": {
+        "name": "Number 3"
+      },
+      "number_4": {
+        "name": "Number 4"
+      },
+      "number_5": {
+        "name": "Number 5"
+      },
+      "number_6": {
+        "name": "Number 6"
+      },
+      "number_7": {
+        "name": "Number 7"
+      },
+      "number_8": {
+        "name": "Number 8"
+      },
+      "number_9": {
+        "name": "Number 9"
+      },
+      "number_0": {
+        "name": "Number 0"
+      },
+      "clear": {
+        "name": "Clear"
+      },
+      "jump": {
+        "name": "Go to"
+      },
+      "mainmenu": {
+        "name": "Home menu"
+      },
+      "information": {
+        "name": "Information"
+      },
+      "titlemenu": {
+        "name": "Title menu"
+      },
+      "popupmenu": {
+        "name": "Pop-up menu"
+      },
+      "up": {
+        "name": "Up"
+      },
+      "left": {
+        "name": "Left"
+      },
+      "right": {
+        "name": "Right"
+      },
+      "down": {
+        "name": "Down"
+      },
+      "select": {
+        "name": "Select"
+      },
+      "set": {
+        "name": "Set"
+      },
+      "return": {
+        "name": "Return"
+      },
+      "red": {
+        "name": "Red"
+      },
+      "green": {
+        "name": "Green"
+      },
+      "blue": {
+        "name": "Blue"
+      },
+      "yellow": {
+        "name": "Yellow"
+      },
+      "reverse": {
+        "name": "Fast reverse"
+      },
+      "fastforward": {
+        "name": "Fast forward"
+      },
+      "audiotrack": {
+        "name": "Audio track"
+      },
+      "subtitles": {
+        "name": "Subtitles"
+      },
+      "angle": {
+        "name": "Angle"
+      },
+      "zoom": {
+        "name": "Zoom"
+      },
+      "secondaudio": {
+        "name": "Second audio"
+      },
+      "abrepeat": {
+        "name": "A-B repeat"
+      },
+      "repeat": {
+        "name": "Repeat"
+      },
+      "pictureinpicture": {
+        "name": "Picture-in-picture"
+      },
+      "resolution": {
+        "name": "Resolution"
+      },
+      "caption": {
+        "name": "Caption"
+      },
+      "option": {
+        "name": "Options"
+      },
+      "image": {
+        "name": "Image"
+      },
+      "hdr": {
+        "name": "HDR"
+      }
+    },
+    "remote": {
+      "remote": {
+        "name": "Remote"
+      }
+    }
+  },
+  "exceptions": {
+    "unreachable": {
+      "message": "The player at {host} cannot be reached. It may be off."
+    },
+    "wake_failed": {
+      "message": "The player at {host} did not wake up. Check that it has power, that network standby or Wake-on-LAN is enabled in its settings if available, and that the MAC address is correct."
+    },
+    "unknown_command": {
+      "message": "Unknown command: {command}."
+    }
+  }
+}

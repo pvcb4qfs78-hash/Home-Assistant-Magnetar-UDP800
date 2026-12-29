@@ -1,0 +1,15 @@
+{
+  "domain": "magnetar_udp800",
+  "name": "Magnetar UDP800",
+  "codeowners": ["@pvcb4qfs78-hash"],
+  "config_flow": true,
+  "dependencies": ["network"],
+  "dhcp": [{ "macaddress": "F0877F*" }, { "registered_devices": true }],
+  "documentation": "https://github.com/pvcb4qfs78-hash/Home-Assistant-Magnetar-UDP800",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/pvcb4qfs78-hash/Home-Assistant-Magnetar-UDP800/issues",
+  "loggers": ["getmac", "icmplib"],
+  "requirements": ["getmac>=0.9.5", "icmplib>=3.0.4"],
+  "version": "1.3.0"
+}
