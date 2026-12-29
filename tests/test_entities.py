@@ -23,6 +23,7 @@ from .mock_player import MAC
 
 PLAYER = "media_player.magnetar_udp800"
 REMOTE = "remote.magnetar_udp800_remote"
+POWER = "button.magnetar_udp800_power_toggle"
 TRAY = "button.magnetar_udp800_open_close_tray"
 
 
@@ -66,8 +67,8 @@ async def test_remote_repeats_and_validates_first(hass, setup, player) -> None:
 
 async def test_every_button(hass, setup, player) -> None:
     registry = er.async_get(hass)
-    expected = COMMANDS.keys() - MEDIA_PLAYER_COMMANDS
-    assert len(expected) == 46
+    expected = COMMANDS.keys() - MEDIA_PLAYER_COMMANDS - {"power"}
+    assert len(expected) == 45
     for name in expected:
         entity_id = registry.async_get_entity_id(
             "button", DOMAIN, f"{setup.entry_id}_{name}"
@@ -75,6 +76,19 @@ async def test_every_button(hass, setup, player) -> None:
         player.commands.clear()
         await call(hass, "button", "press", entity_id)
         assert player.commands == [COMMANDS[name]]
+
+
+async def test_power_button(hass, setup, player) -> None:
+    await call(hass, "button", "press", POWER)
+    assert player.commands == ["POF"]
+    assert hass.states.get(PLAYER).state == "off"
+    assert hass.states.get(POWER).state != "unavailable"
+
+    await player.power_off()
+    await call(hass, "button", "press", POWER)
+    assert player.wake_packets
+    assert player.commands == ["POF", "PON"]
+    assert hass.states.get(PLAYER).state == "on"
 
 
 async def test_default_buttons(hass, entry, player, ping) -> None:

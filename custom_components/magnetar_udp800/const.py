@@ -96,6 +96,7 @@ MEDIA_PLAYER_COMMANDS = frozenset(
 # Buttons enabled out of the box; the rest can be enabled in the entity settings.
 DEFAULT_BUTTONS = frozenset(
     {
+        "power",
         "tray",
         "mainmenu",
         "titlemenu",

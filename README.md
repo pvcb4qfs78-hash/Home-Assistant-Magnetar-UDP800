@@ -45,7 +45,7 @@ updates the address itself.
 |---|---|
 | Media player | On, off, play, pause, stop, next, previous, volume up/down, mute |
 | Remote | Sends any of the 56 commands |
-| Buttons | The 46 commands the media player doesn't offer. 16 are enabled; enable the others in the entity's settings. |
+| Buttons | A **Power toggle** that turns the player on or off, and the 45 other commands the media player doesn't offer. 17 buttons are enabled; enable the others in the entity's settings. |
 
 ### Remote commands
 
@@ -82,7 +82,7 @@ Put quotes around `"on"`, `"off"` and the digits in YAML.
   to accept connections, then sends `#PON`. If it doesn't wake, the action
   reports an error.
 - **While off:** the media player and remote show `off` and can still be turned
-  on. Buttons are unavailable. Off and unplugged look the same.
+  on, as can the **Power toggle** button. The other buttons are unavailable. Off and unplugged look the same.
 - **Playback and mute are not known.** The player shows as on or off, never as
   playing or paused. Mute is a toggle, so it can get out of step if you also
   use the player's own remote.
