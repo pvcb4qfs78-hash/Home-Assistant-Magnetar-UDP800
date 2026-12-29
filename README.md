@@ -16,6 +16,13 @@ lookup and Wake-on-LAN. Home Assistant OS already has it.
 
 ## Install with HACS
 
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pvcb4qfs78-hash&repository=Home-Assistant-Magnetar-UDP800&category=integration)
+
+Click the button, then download **Magnetar UDP800** and restart Home Assistant.
+HACS must already be installed.
+
+If the button doesn't work, add the repository by hand:
+
 1. In HACS, open the menu (⋮) and choose **Custom repositories**.
 2. Add `https://github.com/pvcb4qfs78-hash/Home-Assistant-Magnetar-UDP800`
    with the type **Integration**.
