@@ -46,7 +46,7 @@ magnetar_subtitles: bash /config/scripts/sendto_ip.sh '#SUB\r\n' {{states('input
 magnetar_angle: bash /config/scripts/sendto_ip.sh '#ANG\r\n' {{states('input_text.magnetar_ip')}} 8102
 magnetar_zoom: bash /config/scripts/sendto_ip.sh '#ZOM\r\n' {{states('input_text.magnetar_ip')}} 8102
 magnetar_secondaudio: bash /config/scripts/sendto_ip.sh '#SAP\r\n' {{states('input_text.magnetar_ip')}} 8102
-magnetar_abrepeat: bash /config/scripts/sendto_ip.sh '#ATP\r\n' {{states('input_text.magnetar_ip')}} 8102
+magnetar_abrepeat: bash /config/scripts/sendto_ip.sh '#ATB\r\n' {{states('input_text.magnetar_ip')}} 8102
 magnetar_repeat: bash /config/scripts/sendto_ip.sh '#RPT\r\n' {{states('input_text.magnetar_ip')}} 8102
 magnetar_pictureinpicture: bash /config/scripts/sendto_ip.sh '#PIP\r\n' {{states('input_text.magnetar_ip')}} 8102
 magnetar_resolution: bash /config/scripts/sendto_ip.sh '#HDM\r\n' | -w0 nc 192.168.1.151 8102
