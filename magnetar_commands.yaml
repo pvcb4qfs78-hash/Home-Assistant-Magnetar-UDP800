@@ -20,7 +20,7 @@ magnetar_0: bash /config/scripts/sendto_ip.sh '#NU0\r\n' {{states('input_text.ma
 magnetar_clear: bash /config/scripts/sendto_ip.sh '#CLR\r\n' {{states('input_text.magnetar_ip')}} 8102
 magnetar_jump: bash /config/scripts/sendto_ip.sh '#GOT\r\n' {{states('input_text.magnetar_ip')}} 8102
 magnetar_mainmenu: bash /config/scripts/sendto_ip.sh '#HOM\r\n' {{states('input_text.magnetar_ip')}} 8102
-magnetar_information: bash /config/scripts/sendto_ip.sh '#OST\r\n' {{states('input_text.magnetar_ip')}} 8102
+magnetar_information: bash /config/scripts/sendto_ip.sh '#OSD\r\n' {{states('input_text.magnetar_ip')}} 8102
 magnetar_titlemenu: bash /config/scripts/sendto_ip.sh '#TTL\r\n' {{states('input_text.magnetar_ip')}} 8102
 magnetar_popupmenu: bash /config/scripts/sendto_ip.sh '#MNU\r\n' {{states('input_text.magnetar_ip')}} 8102
 magnetar_up: bash /config/scripts/sendto_ip.sh '#NUP\r\n' {{states('input_text.magnetar_ip')}} 8102

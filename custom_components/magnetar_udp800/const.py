@@ -41,7 +41,7 @@ COMMANDS: dict[str, str] = {
     "clear": "CLR",
     "jump": "GOT",
     "mainmenu": "HOM",
-    "information": "OST",
+    "information": "OSD",
     "titlemenu": "TTL",
     "popupmenu": "MNU",
     "up": "NUP",
