@@ -11,5 +11,5 @@
   "issue_tracker": "https://github.com/pvcb4qfs78-hash/Home-Assistant-Magnetar-UDP800/issues",
   "loggers": ["getmac", "icmplib"],
   "requirements": ["getmac>=0.9.5", "icmplib>=3.0.4"],
-  "version": "1.3.0"
+  "version": "1.3.1"
 }

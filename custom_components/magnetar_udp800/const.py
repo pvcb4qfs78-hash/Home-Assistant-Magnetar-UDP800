@@ -67,7 +67,7 @@ COMMANDS: dict[str, str] = {
     "angle": "ANG",
     "zoom": "ZOM",
     "secondaudio": "SAP",
-    "abrepeat": "ATP",
+    "abrepeat": "ATB",
     "repeat": "RPT",
     "pictureinpicture": "PIP",
     "resolution": "HDM",
