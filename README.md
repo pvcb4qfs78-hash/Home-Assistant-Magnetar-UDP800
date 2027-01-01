@@ -1,14 +1,16 @@
 # Magnetar UDP800 for Home Assistant
 
 A custom integration that controls a Magnetar UDP800 Blu-ray player over your
-local network. It uses the 56 commands from the original
-[`magnetar_commands.yaml`](magnetar_commands.yaml), and nothing else.
+local network. It can perform all 56 commands listed in the UDP800’s manual.
+
+The integration and all of its commands should work for the UDP800 MK1 and MK2, as well as the UDP900 MK2
+All commands except “Power On” will work for the UD900 MK1; unfortunately this is due to a hardware limitation on the player’s end and cannot be fixed.
 
 ## Requirements
 
 - Home Assistant 2026.3 or newer, on the same network as the player
-- The player connected to the network. Giving it a fixed IP address in your
-  router is recommended.
+- The player must be connected to the network using an Ethernet cable. Giving it a fixed IP address in your
+  router is recommended. It is not recommended that you use the player’s own settings to give it a fixed IP address, as this will cause a 20 second delay from the time the player starts until it can receive IP commands.
 - If the player has a network standby or Wake-on-LAN setting, turn it on
 
 Home Assistant in Docker needs host networking for discovery, MAC address
@@ -38,7 +40,7 @@ To install by hand instead, copy `custom_components/magnetar_udp800` into the
 2. Go to **Settings → Devices & services → Add integration** and choose
    **Magnetar UDP800**.
 3. The integration looks for a network device whose MAC address belongs to
-   Magnetar (`F0:87:7F`). If it doesn't find the player, enter its IP address.
+   Magnetar (`F0:87:7F`). If it doesn't find the player automatically, enter its IP address.
 4. The MAC address is looked up automatically. You are only asked for it if
    that fails.
 
@@ -115,11 +117,4 @@ explains them.
 
 ## Development
 
-```
-pip install -r requirements_test.txt
-pytest
-```
-
-The tests run against a mock player, so no hardware is needed.
-
-This is an unofficial project, not affiliated with Magnetar.
+This integration was created entirely in Claude Code by an enthusiastic Magnetar and Home Assistant user with very little coding ability. Use at your own risk.
